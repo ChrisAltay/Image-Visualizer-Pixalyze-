@@ -1,0 +1,144 @@
+:root{
+  --bg:#0b0d12; --panel:#121622; --muted:#9fb2c9;
+  --primary:#7dd3fc; --accent:#c084fc;
+  --r:#ef4444; --g:#22c55e; --b:#60a5fa;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:#e5edf6;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;overflow:hidden}
+
+#page{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px 12px;
+}
+
+/* ---------- ROW 1: image + info (ONE wrapper, flex row) ---------- */
+#topRow{
+  flex: 0 0 56vh;          
+  display:flex;
+  gap:10px;
+  min-height:0;
+}
+
+/* image area */
+.imageStage{
+  flex: 1 1 65%;
+  background:var(--panel);
+  border:1px solid #1b2440;
+  border-radius:12px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+}
+
+#imgCanvas{max-width:100%;max-height:100%;border-radius:10px}
+
+.readout{
+  position:absolute; left:10px; bottom:10px;
+  background:rgba(0,0,0,.45); padding:6px 8px; border-radius:8px;
+  font-size:.85rem
+}
+.readout.small{bottom:40px;color:#c7d2fe}
+
+/* right info panel */
+.sideInfo{
+  flex: 0 0 35%;
+  background:var(--panel);
+  border:1px solid #1b2440;
+  border-radius:12px;
+  padding:10px 12px;
+  display:flex; flex-direction:column; gap:10px;
+  min-width:300px;
+}
+.sideInfo h1{font-size:1.1rem;margin:0 0 4px 0;color:#d6ccff}
+
+.controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+
+.btn{
+  background:linear-gradient(135deg,var(--primary),
+  var(--accent));
+  color:#0b0d12; 
+  border:0;
+  padding:9px 12px; 
+  border-radius:10px;
+  font-weight:700; 
+  cursor:pointer; 
+  box-shadow:0 6px 18px rgba(125,211,252,.25); 
+  transition: transform 0.3s ease-in-out;
+}
+
+.btn[disabled]{
+  opacity:.55;
+  cursor:not-allowed;
+  filter:grayscale(.5);
+  transition: transform 0.3s ease-in-out;
+}
+
+.btn:hover, .btnSave:hover {
+  transform: scale(1.1);
+}
+
+.toggles label{margin-right:10px;color:var(--muted);font-weight:600}
+.toggles input{accent-color:var(--primary)}
+.help{color:var(--muted);font-size:.9rem}
+
+/* ---------- ROW 2: charts (ONE wrapper, flex row) ---------- */
+#chartsRow{
+  flex: 1 1 auto;
+  display:flex; gap:10px; min-height:0;
+}
+.chartCard{
+  flex:1 1 50%;
+  background:var(--panel);
+  border:1px solid #1b2440;
+  border-radius:12px;
+  padding:8px 10px;
+  display:flex; flex-direction:column; min-width:0; min-height:0;
+}
+.cardTitle{font-weight:700;color:#c7d2fe;margin:2px 4px 6px}
+
+.chartCard canvas{
+  width:100% !important;
+  height:calc(100% - 26px) !important; 
+}
+
+
+@media (max-width: 768px) {
+
+  #topRow{
+    flex: 0 0 auto;
+    flex-direction: column;
+  }
+
+  #chartsRow {
+    flex-direction: column;
+  }
+
+
+  .imageStage {
+    flex: 0 0 auto;
+    width: 100% !important;
+    height: 320px !important; 
+  }
+
+  /* allow page to scroll */
+  body { overflow: auto; }
+  #page { height: auto; min-height: 100svh; }
+
+
+  /* relax min-width so it doesn't squeeze */
+  .sideInfo { min-width: 0; flex: 1 1 auto; }
+
+  /* STOP the growth loop: don't let cards grow, fix canvas height */
+  .chartCard { flex: 0 0 auto; min-height: unset; }
+  .chartCard canvas {
+    width: 100% !important;
+    height: 320px !important;   
+  }
+}

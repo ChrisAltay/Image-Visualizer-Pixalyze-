@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CPS5745 · Interactive Image Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+</head>
+<body>
+  <div id="page">  <!-- outer column container -->
+
+    <!-- ROW 1: image + info -->
+    <div id="topRow">
+
+      <div class="imageStage">
+        <canvas id="imgCanvas"></canvas>
+        <div id="cursorInfo" class="readout">Position: x: –, y: – | R: –, G: –, B: –, T: –</div>
+        <div id="selInfo"    class="readout small">Draw a rectangle to analyze.</div>
+      </div>
+
+      <div class="sideInfo">
+        <h1>Pixalyze</h1>
+
+        <div class="controls">
+          <label class="btn">
+            <input id="fileInput" type="file" accept="image/*" hidden />
+            <span>Upload Image</span>
+          </label>
+
+          <div class="toggles">
+            <label><input type="checkbox" id="chkR" checked> R</label>
+            <label><input type="checkbox" id="chkG" checked> G</label>
+            <label><input type="checkbox" id="chkB" checked> B</label>
+          </div>
+
+          <button id="btnSave" class="btn" disabled>Save to DB</button>
+        </div>
+
+        <div class="help">
+          <p>Drag to draw a selection on the image. The histograms and bar chart update instantly.</p>
+          <ul>
+            <li><b>R/G/B</b> toggles show/hide each channel.</li>
+            <li><b>T</b> is transparency (alpha) average (0–255).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- ROW 2: both charts in ONE container -->
+    <div id="chartsRow">
+      
+      <div class="chartCard">
+        <div class="cardTitle">Histogram (0–255)</div>
+        <canvas id="histCanvas"></canvas>
+      </div>
+
+      <div class="chartCard">
+        <div class="cardTitle">Bar Chart (Average RGB of Selection)</div>
+        <canvas id="barCanvas"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
